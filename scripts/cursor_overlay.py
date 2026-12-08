@@ -34,7 +34,7 @@ PIDFILE = os.path.join(HERE, "overlay.pid")
 WIN_W, WIN_H = 170, 84          # overlay window size in px
 TIP = (30, 26)                  # pointer tip inside the window (room for ripple + shadow)
 FPS = 60
-GLIDE_MIN, GLIDE_MAX = 0.18, 0.45
+GLIDE_MIN, GLIDE_MAX = 0.12, 0.30  # matches the 0.10 s glide wait in fastcall act
 IDLE_FADE_AFTER = 4.0           # seconds of no events before fading
 FADE_TIME = 0.6
 RIPPLE_TIME = 0.5
@@ -460,7 +460,7 @@ def listener():
                 STATE.start = STATE.pos
                 STATE.target = (tx, ty)
                 dist = math.hypot(tx - STATE.pos[0], ty - STATE.pos[1])
-                STATE.dur = max(GLIDE_MIN, min(GLIDE_MAX, 0.16 + dist / 3200.0))
+                STATE.dur = max(GLIDE_MIN, min(GLIDE_MAX, 0.10 + dist / 4000.0))
                 STATE.t0 = now
                 if kind in ("click", "type"):
                     STATE.pending_ripple += 1

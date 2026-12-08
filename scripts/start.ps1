@@ -17,6 +17,13 @@ if (Test-Port $port) {
 } else {
   # Turn off the built-in orange screenshot flash; the agent overlay draws a subtle border instead.
   $env:WINDOWS_MCP_DISABLE_FLASH = '1'
+  # Cap the UI tree size. Snapshot is only the fallback path now (act is the default loop),
+  # and a smaller tree is faster to walk and cheaper to send.
+  $env:WINDOWS_MCP_MAX_TREE_ELEMENTS = '250'
+  # Write logs straight through, no buffering, so server.*.log are current when debugging.
+  $env:PYTHONUNBUFFERED = '1'
+  # UTF-8 everywhere, so window titles and typed text with non-ASCII characters do not break.
+  $env:PYTHONUTF8 = '1'
   $p = Start-Process -FilePath $exe -ArgumentList @('serve', '--config', "`"$cfg`"") -WorkingDirectory $d `
         -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $d 'server.out.log') `
         -RedirectStandardError (Join-Path $d 'server.err.log')

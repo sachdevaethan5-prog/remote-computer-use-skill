@@ -47,7 +47,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $env:USERPROFILE\wmcp\start.
 powershell -NoProfile -ExecutionPolicy Bypass -File $env:USERPROFILE\wmcp\stop.ps1
 ```
 
-`start.ps1` launches `windows-mcp.exe serve --config <wmcp>\config.toml` hidden and detached, waits until port 8765 listens, then starts the cursor overlay with `pythonw.exe`. It sets `WINDOWS_MCP_DISABLE_FLASH=1` so the built-in orange screenshot flash is off. The overlay draws a subtle 2 px muted border instead.
+`start.ps1` launches `windows-mcp.exe serve --config <wmcp>\config.toml` hidden and detached, waits until port 8765 listens, then starts the cursor overlay with `pythonw.exe`. It sets `WINDOWS_MCP_DISABLE_FLASH=1` so the built-in orange screenshot flash is off (the overlay draws a subtle 2 px muted border instead), `WINDOWS_MCP_MAX_TREE_ELEMENTS=250` so the fallback Snapshot stays small, and `PYTHONUNBUFFERED=1` and `PYTHONUTF8=1` for current logs and safe non-ASCII text.
+
+`act`, `shot` and `snap` need only the venv Python and Pillow. `act` and `shot` do not need the server at all.
 
 Verify:
 
