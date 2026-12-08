@@ -1,0 +1,7 @@
+config.toml
+*.log
+*.pid
+shots/
+.venv/
+__pycache__/
+*.json
